@@ -1,0 +1,19 @@
+{
+  "tags": [
+    "Card title=text contains=anything A titled box that groups related pieces.",
+    "Row contains=anything Places pieces side by side, and stacks them on a phone.",
+    "Tabs contains=Tab Lets the user switch between views.",
+    "Tab label=text contains=anything One view inside Tabs.",
+    "WeatherNow city=Bangalore|Hyderabad|Delhi contains=nothing Today's temperature, humidity and rain for a city.",
+    "WeekForecast city=Bangalore|Hyderabad|Delhi days?=2..14 contains=nothing Rain gauges for the coming days. Select a day to see its details.",
+    "WeatherChart city=Bangalore|Hyderabad|Delhi factor=temperature|humidity|rain-chance|rain-amount days?=2..14 contains=nothing One weather factor across the coming days.",
+    "HourlyForecast city=Bangalore|Hyderabad|Delhi date=date contains=nothing Rain and temperature through one day, with a slider for the departure time.",
+    "CityComparison factor=temperature|humidity|rain-chance|rain-amount contains=nothing Compares one weather factor across the three cities, day by day.",
+    "DayOptions city=Bangalore|Hyderabad|Delhi contains=DayOption Compares possible days. The user can choose one.",
+    "DayOption date=date verdict=best|possible|avoid contains=anything One day inside DayOptions, with the model's reason as its text.",
+    "DayFinder city=Bangalore|Hyderabad|Delhi maxRainChance?=0..100 maxTemperature?=10..45 contains=nothing Sliders for the most rain and heat a load can take. Shows which days fit.",
+    "Checklist title=text items=list contains=nothing Tasks the user can tick off.",
+    "Notice tone=info|warning contains=anything Makes a risk or a useful fact stand out.",
+    "Options items=list contains=nothing Reply buttons. Pressing one sends it as the next message."
+  ]
+}

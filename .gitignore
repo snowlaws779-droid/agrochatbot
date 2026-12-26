@@ -1,0 +1,22 @@
+# Private configuration, local environments and generated output
+.env
+.env.*
+!.env.example
+.vercel/
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.impeccable/
+node_modules/
+dist/
+*.zip
+*.log
+benchmark-*.json
+*.local
+*.pem
+*.key
+*.pfx
+*.tsbuildinfo
+.DS_Store

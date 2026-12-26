@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/schibsted-grotesk";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Schibsted Grotesk Variable', sans-serif;
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-rain: var(--rain);
+    --color-temperature: var(--temperature);
+    --color-humidity: var(--humidity);
+    --color-warning: var(--warning);
+    --color-warning-surface: var(--warning-surface);
+    --color-rail: var(--rail);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* Greyish white and dark green, from MyPlan.md. */
+    --background: #f3f5f3;
+    --foreground: #1d2a23;
+    --card: #ffffff;
+    --card-foreground: #1d2a23;
+    --popover: #ffffff;
+    --popover-foreground: #1d2a23;
+    --primary: #2c5a41;
+    --primary-foreground: #ffffff;
+    --secondary: #e3eae5;
+    --secondary-foreground: #1d2a23;
+    --muted: #e9edea;
+    --muted-foreground: #56645c;
+    --accent: #e3eae5;
+    --accent-foreground: #1d2a23;
+    --destructive: #a93e2d;
+    --border: #d8dfda;
+    --input: #c5cfc8;
+    --ring: #2c5a41;
+    --radius: 0.625rem;
+    --rail: #e8ece9;
+
+    /* One colour per weather factor, used on marks only and never on text. */
+    --rain: #2f78a8;
+    --temperature: #b8691b;
+    --humidity: #0e8c7a;
+    --warning: #8a5a00;
+    --warning-surface: #fbf3df;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* The white surface behind a component. Inside a Card, the Card is the surface. */
+  .panel {
+    @apply rounded-xl border bg-card p-4 sm:p-5;
+  }
+  .panel .panel {
+    @apply rounded-none border-0 bg-transparent p-0 sm:p-0;
+  }
+
+  .markdown {
+    @apply max-w-[68ch] leading-relaxed;
+  }
+  .markdown > * + * {
+    @apply mt-3;
+  }
+  .markdown :is(h1, h2, h3, h4) {
+    @apply text-lg font-semibold leading-snug;
+  }
+  .markdown ul {
+    @apply list-disc pl-5;
+  }
+  .markdown ol {
+    @apply list-decimal pl-5;
+  }
+  .markdown li + li {
+    @apply mt-1;
+  }
+  .markdown a {
+    @apply text-primary underline underline-offset-2;
+  }
+  .markdown code {
+    @apply rounded bg-muted px-1 py-0.5 text-[0.9em];
+  }
+  .markdown pre {
+    @apply overflow-x-auto rounded-lg bg-muted p-3;
+  }
+  .markdown table {
+    @apply block overflow-x-auto text-sm;
+  }
+  .markdown :is(th, td) {
+    @apply border-b py-1.5 pr-5 text-left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep all three starters within reach above the composer on short screens. */
+@media (max-height: 620px) and (max-width: 960px) {
+  .welcome {
+    padding-block: 0.5rem;
+  }
+  .welcome h1 {
+    font-size: clamp(2rem, 5vw, 2.5rem);
+  }
+  .welcome p {
+    margin-top: 0.5rem;
+    font-size: clamp(0.9375rem, 4vw, 1rem);
+    line-height: 1.25rem;
+  }
+  .welcome > div {
+    margin-top: 0.75rem;
+  }
+  .welcome button {
+    padding: 0.375rem 0.625rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}

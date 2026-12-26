@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgroChatbot</title>
+    <style>
+      .auth-loading {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: var(--background, #f3f5f3);
+        pointer-events: none;
+      }
+      .auth-loading::before {
+        content: "";
+        box-sizing: border-box;
+        width: 32px;
+        height: 32px;
+        border: 3px solid var(--border, #d8dfda);
+        border-top-color: var(--primary, #2c5a41);
+        border-radius: 50%;
+        animation: auth-spin 850ms linear infinite;
+      }
+      @keyframes auth-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .auth-loading::before { animation: none; }
+        .auth-loading::after { content: "Loading…"; position: absolute; margin-top: 72px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div class="auth-loading" role="status" aria-label="Loading AgroChatbot"></div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

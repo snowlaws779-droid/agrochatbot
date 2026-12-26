@@ -1,0 +1,32 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "regions": ["bom1"],
+  "schedules": {
+    "refresh-weather": {
+      "schedule": "*/15 * * * *",
+      "path": "/api/refresh-weather",
+      "requestMethod": "POST"
+    }
+  },
+  "functions": {
+    "api/index.py": {"includeFiles": "backend/**", "maxDuration": 120}
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{"type": "host", "value": "{AGRO_LEGACY_DOMAIN}"}],
+      "destination": "https://{AGRO_DOMAIN}/",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "has": [{"type": "host", "value": "{AGRO_LEGACY_DOMAIN}"}],
+      "destination": "https://{AGRO_DOMAIN}/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {"source": "/api/(.*)", "destination": "/api/index"}
+  ]
+}
