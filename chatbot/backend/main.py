@@ -133,7 +133,7 @@ def get_weather(arguments, forecasts, failures=None, analysis=None):
     extras = arguments.get("additional_variables", [])
     if (
         not isinstance(extras, list)
-        or len(extras) > 3
+        or len(extras) > len(OPTIONS)
         or any(not isinstance(name, str) or name not in OPTIONS for name in extras)
     ):
         raise HTTPException(422, "Unsupported additional weather selection.")

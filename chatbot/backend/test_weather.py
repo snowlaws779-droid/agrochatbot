@@ -8,6 +8,7 @@ from uuid import uuid4
 
 import httpx
 import main
+import model
 import weather
 from fastapi.testclient import TestClient
 
@@ -124,6 +125,37 @@ class WeatherTests(unittest.TestCase):
         with patch("weather.httpx.get", side_effect=AssertionError):
             main.get_weather(request, {})
         self.assertNotIn("private_context", self.client.get("/weather/Delhi").text)
+
+    @patch("weather.httpx.get")
+    def test_all_optional_fields_from_one_cached_forecast(self, get):
+        names = list(weather.OPTIONS)
+        self.assertEqual(len(names), 10)
+        for name, (_, _, low, high) in weather.OPTIONS.items():
+            self.data["hourly"][name] = [(low + high) / 2] * 337
+        get.return_value = httpx.Response(200, json=self.data, request=self.request)
+        request = {"cities": ["Delhi"]}
+        base = json.loads(main.get_weather(request, {}))["Delhi"]
+        self.assertNotIn("private_context", base)
+        date = base["daily"][0][0]
+        request["additional_variables"] = names
+        daily = json.loads(main.get_weather(request, {}))["Delhi"]
+        self.assertEqual(daily["daily"], base["daily"])
+        request["hourly_dates"] = [date]
+        public = {}
+        hourly = json.loads(main.get_weather(request, public))["Delhi"]
+        self.assertEqual(public["Delhi"], self.client.get("/weather/Delhi").json())
+        self.assertEqual(set(public["Delhi"]["days"][0]["hours"][0]), {
+            "hour", "temperatureC", "humidityPercent", "rainChancePercent", "rainMm"
+        })
+        self.assertEqual(hourly["hourly"][date][0], [0, 24, 65, 40, 1, 0.5])
+        for name in names:
+            value = self.data["hourly"][name][0]
+            self.assertEqual(daily["private_context"][name]["daily_min_max"][date], [value, value])
+            self.assertEqual(hourly["private_context"][name]["hourly_00_to_23"][date], [value] * 24)
+        self.assertEqual(get.call_count, 1)
+        schema = model.WEATHER_TOOL["input_schema"]["properties"]["additional_variables"]
+        self.assertEqual(schema["maxItems"], len(names))
+        self.assertCountEqual(schema["items"]["enum"], names)
 
     @patch("weather.httpx.get")
     def test_optional_unavailable(self, get):

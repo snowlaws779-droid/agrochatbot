@@ -36,6 +36,7 @@ Open [live chat](http://localhost:5173/). Keep unsigned local testing on loopbac
 
 - The [React and TypeScript frontend](chatbot/frontend/README.md) renders a limited set of interactive components. It never executes model-generated code.
 - The [FastAPI backend](chatbot/backend/README.md) verifies Clerk sessions, scopes saved data to the account, requests weather and checks model responses.
+- Open-Meteo supplies up to 15 hourly variables per city. Sonnet receives five core variables automatically and can request any combination of the ten additional variables in one call. For example, it can compare visibility and wind gusts for a truck departure. Charts still show only the four factors listed above.
 - With MongoDB, all workers share one indexed forecast per city. The cache expires each quarter-hour or sooner if current conditions reach 30 minutes old. Updated forecasts appear separately from earlier answers.
 
 ## Test and package

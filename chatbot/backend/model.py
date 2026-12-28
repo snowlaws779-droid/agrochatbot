@@ -40,8 +40,8 @@ WEATHER_TOOL = {
             "additional_variables": {
                 "type": "array",
                 "items": {"type": "string", "enum": list(OPTIONS)},
-                "maxItems": 3,
-                "description": "Private decision context. Select only relevant extras, normally zero to two. "
+                "maxItems": len(OPTIONS),
+                "description": "Private decision context. Request any relevant subset, including all if needed, in one call. "
                 + "; ".join(f"{name}: {spec[1]}" for name, spec in OPTIONS.items()),
             },
             "hourly_dates": {
